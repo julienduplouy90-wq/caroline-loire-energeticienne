@@ -86,10 +86,10 @@ export const TRACK = {
 export type TrackEvent = (typeof TRACK)[keyof typeof TRACK];
 
 /**
- * Clés de réservation de séance. Elles sont servies par le calendrier
- * GoHighLevel (`GHL.booking`) tant qu'il est renseigné : c'est l'outil
- * réellement utilisé par Caroline. Les clés de formation Reiki continuent
- * de passer par Systeme.io.
+ * Clés de réservation de séance. Elles mènent à la page Réservation du site
+ * (`GHL.bookingPage`, calendriers TidyCal) tant qu'elle est renseignée :
+ * c'est l'outil réellement utilisé par Caroline. Les clés de formation
+ * Reiki continuent de passer par Systeme.io.
  */
 const CLES_RESERVATION: SystemeKey[] = ['booking', 'energeticSession', 'shamanicSession'];
 

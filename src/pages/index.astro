@@ -202,7 +202,7 @@ const faq = [
   },
   {
     q: 'Quels sont les horaires ?',
-    a: `${SITE.hours.cabinet} au cabinet. ${SITE.hours.note}`,
+    a: `Au cabinet : ${SITE.hours.detailCabinet}. À distance : ${SITE.hours.detailDistance}. Si ces créneaux ne vous conviennent pas, appelez-moi pour trouver une solution ensemble.`,
   },
   {
     q: 'Comment se déroule une première séance ?',
@@ -514,9 +514,9 @@ const badges = [
         }
       </div>
       <p class="mt-8 max-w-2xl text-base text-ink/80">
-        Vous hésitez encore ? Appelez-moi. Quelques minutes au téléphone suffisent souvent à y voir
-        clair : vous me racontez ce que vous traversez, et je vous dis franchement ce qui me semble
-        le plus juste pour vous. Je réponds aussi facilement aux SMS.
+        Vous hésitez encore ? Laissez-moi un message sur mon répondeur ou envoyez-moi un SMS avec
+        quelques mots sur ce que vous traversez. Je vous rappellerai dès que possible pour un échange
+        et pour vous dire franchement ce qui me semble le plus juste pour vous.
       </p>
       <div class="mt-5 flex flex-wrap items-center gap-3">
         <a
@@ -535,7 +535,7 @@ const badges = [
               d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"
             ></path>
           </svg>
-          En parler au téléphone
+          Laisser un message
         </a>
         <a
           href={systemeHref('booking', SITE.bookingPath, 'accueil-comparatif')}

@@ -20,13 +20,12 @@ export function asset(path: string): string {
 }
 
 /**
- * Indexation par Google. `false` tant que le site est servi sur le domaine
- * temporaire Hostinger : l'ancien WordPress (carolineloire-energeticienne.fr)
- * reste le site de référence et ne doit pas être concurrencé par un doublon.
- * Passer à `true` (et mettre à jour `site` dans astro.config.mjs + robots.txt)
- * le jour où ce site prend un vrai domaine.
+ * Indexation par Google. `true` : le site est en ligne chez Hostinger sur son
+ * domaine définitif (carolineloire-energeticienne.fr, cf. `site` dans
+ * astro.config.mjs), qui a remplacé l'ancien WordPress d'o2switch.
+ * `public/robots.txt` autorise l'exploration et annonce `sitemap.xml`.
  */
-export const INDEXABLE = false;
+export const INDEXABLE = true;
 
 // Les valeurs de base (coordonnées, tarifs, note Google) vivent dans
 // contenu.json, modifiable depuis le CMS (/admin) sans toucher au code.
@@ -52,14 +51,17 @@ export const SITE = {
    */
   smsHref: `sms:${phoneE164}`,
   /**
-   * Horaires communiqués par Caroline le 03/09/2026 : lundi et mercredi
-   * 9 h 30–16 h 30, samedi 10 h 30–18 h 30, et cabinet disponible en soirée
-   * si besoin — d'où la note qui invite à appeler plutôt qu'à renoncer.
-   * Ne pas remettre de précision « à distance » ici : demande de Caroline.
+   * Horaires en ligne depuis octobre 2026. `cabinet` est la forme courte
+   * (pied de page, page Contact) ; `detailCabinet` et `detailDistance`
+   * détaillent les créneaux sur l'accueil (FAQ) et la page Réservation.
+   * `note` invite à appeler plutôt qu'à renoncer (page Contact).
    */
   hours: {
     cabinet: C.horairesCabinet,
     note: C.horairesNote,
+    detailCabinet: 'le lundi à partir de 13 h 30, le mercredi et le samedi sur rendez-vous',
+    detailDistance:
+      'le lundi de 9 h 30 à 11 h ; le mardi, jeudi et vendredi de 9 h 30 à 11 h et de 14 h 30 à 16 h',
   },
   instagram: C.instagram,
   facebook: C.facebook,

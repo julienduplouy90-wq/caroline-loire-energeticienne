@@ -1,0 +1,23 @@
+---
+/*
+ * Encart « Réservez directement en ligne » de la section Premier échange
+ * (accueil). Composant à part, sans <style> : il reprend uniquement les
+ * utilitaires Tailwind de la charte.
+ */
+import { GHL } from '../data/ghl';
+import { u } from '../data/site';
+---
+
+<div class="rounded-2xl border border-line bg-sand/70 p-5 text-sm leading-relaxed text-ink/80">
+  <p class="font-display text-xl text-forest">Réservez directement en ligne</p>
+  <p class="mt-2">
+    Choisissez votre séance et votre créneau depuis le calendrier. Le règlement se fait ensuite
+    directement avec moi.
+  </p>
+  <a
+    href={u(GHL.bookingPage)}
+    class="mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-forest px-5 py-2.5 text-sm font-medium text-white transition hover:bg-forest-deep"
+  >
+    Voir les disponibilités
+  </a>
+</div>

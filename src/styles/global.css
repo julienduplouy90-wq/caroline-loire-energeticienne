@@ -1,5 +1,14 @@
 @import 'tailwindcss';
 
+/* Synchronisation avec le site en ligne (novembre 2026) : la feuille de style
+   servie a été générée avant la refonte de la page Réservation (TidyCal).
+   Ces deux lignes la reproduisent à l'identique : elles gardent les
+   utilitaires de l'ancienne page à onglets et n'ajoutent pas ceux du menu
+   déroulant des séances, absents de la version en ligne. À retirer lors
+   d'une prochaine évolution du site. */
+@source inline("h-[44rem] md:h-[46rem] flex-1 p-1.5 aria-selected:bg-forest aria-selected:text-white aria-selected:shadow-sm");
+@source not inline("focus:outline-none focus:ring-forest/20");
+
 /* ------------------------------------------------------------------
    Charte graphique Caroline Loire
    Bleu canard #6B999E/#4DA0A8 · Terracotta pêche #E3B09A/#EEB1A0

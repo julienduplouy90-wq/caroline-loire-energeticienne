@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { IMG, PRICES, SITE, asset } from '../data/site';
+import { IMG, PRICES, asset } from '../data/site';
 import { TRACK, hasSysteme, systemeHref, type SystemeKey } from '../data/systeme';
 import page from '../data/pages/formations-reiki.json';
 
@@ -129,11 +129,11 @@ const levels = [
   <CtaBand
     title="Prêt(e) à commencer le Reiki ?"
     text="Écrivez-moi pour connaître les prochaines sessions à Bagnères-de-Bigorre ou poser vos questions sur le parcours."
-    primaryLabel={hasSysteme('reikiInfo') ? 'Recevoir le programme et les dates' : 'Poser une question'}
+    primaryLabel={hasSysteme('reikiInfo') ? 'Programme et dates' : 'Poser une question'}
     primaryTo="/contact"
     primaryKey="reikiInfo"
     primaryTrack={TRACK.formation}
-    secondaryLabel="Prendre rendez-vous pour une séance"
-    secondaryTo={systemeHref('booking', SITE.bookingPath, 'formations-bandeau')}
+    secondaryLabel="Prendre RDV séance"
+    secondaryTo="/contact"
   />
 </BaseLayout>

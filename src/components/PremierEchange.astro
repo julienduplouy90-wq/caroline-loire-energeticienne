@@ -1,60 +1,57 @@
 ---
 /*
- * Section « Premier échange » : le formulaire GoHighLevel embarqué sur
- * l'accueil. Restitution à l'identique de ce qui était en ligne avant le
- * déploiement du 28/08/2026 (le code source n'existait pas dans le dépôt).
- * Les identifiants vivent dans src/data/ghl.ts : si `form` est vidé, la
- * section disparaît sans rien casser.
+ * Section « Premier échange » de l'accueil.
+ *
+ * Octobre 2026 : le formulaire GoHighLevel embarqué a été retiré du site en
+ * ligne. La carte invite désormais à laisser un message vocal ou un SMS, et
+ * renvoie vers la réservation en ligne (encart `ReserverEnLigne`).
+ * Les règles `iframe` du bloc <style> ne servent plus ; elles sont gardées
+ * pour que la feuille de style générée reste identique à celle en ligne.
  */
-import { GHL, GHL_FORM_SRC } from '../data/ghl';
+import { GHL } from '../data/ghl';
 import { TRACK } from '../data/systeme';
 import { u } from '../data/site';
+import ReserverEnLigne from './ReserverEnLigne.astro';
 ---
 
-{
-  GHL_FORM_SRC && (
-    <section id="premier-echange" aria-labelledby="premier-echange-titre">
-      <div class="premier-echange__inner">
-        <div>
-          <p class="premier-echange__eyebrow">Premier échange</p>
-          <h2 id="premier-echange-titre">Parlons de ce qui vous amène</h2>
-          <p class="premier-echange__text">
-            Vous pouvez laisser vos coordonnées et quelques mots sur votre situation. Caroline vous
-            répondra avec attention pour vous orienter vers l’accompagnement le plus juste pour
-            vous.
-          </p>
-          <ul class="premier-echange__points">
-            <li>Une réponse personnelle et bienveillante</li>
-            <li>Aucun engagement après votre demande</li>
-            <li>Vos informations restent confidentielles</li>
-          </ul>
-          {GHL.bookingPage && (
-            <a
-              class="premier-echange__direct"
-              href={u(GHL.bookingPage)}
-              data-track={TRACK.booking}
-              data-track-label="formulaire-premier-echange"
-            >
-              Vous préférez choisir un créneau directement ?
-            </a>
-          )}
-        </div>
-        <div class="premier-echange__card">
-          <h3>Faites le premier pas, à votre rythme</h3>
-          <p>
-            Répondez simplement à ces quelques questions. Les champs marqués d’un astérisque sont
-            nécessaires pour vous recontacter.
-          </p>
-          <iframe
-            src={GHL_FORM_SRC}
-            title="Formulaire de premier échange avec Caroline Loire"
-            loading="lazy"
-          />
-        </div>
-      </div>
-    </section>
-  )
-}
+<section id="premier-echange" aria-labelledby="premier-echange-titre">
+  <div class="premier-echange__inner">
+    <div>
+      <p class="premier-echange__eyebrow">Premier échange</p>
+      <h2 id="premier-echange-titre">Parlons de ce qui vous amène</h2>
+      <p class="premier-echange__text">
+        Vous pouvez me laisser un message sur mon répondeur ou m’envoyer un SMS avec quelques mots
+        sur votre situation. Je vous rappellerai dès que possible pour un premier échange et pour
+        vous orienter vers l’accompagnement le plus juste pour vous.
+      </p>
+      <ul class="premier-echange__points">
+        <li>Une réponse personnelle et bienveillante</li>
+        <li>Aucun engagement après votre demande</li>
+        <li>Vos informations restent confidentielles</li>
+      </ul>
+      {
+        GHL.bookingPage && (
+          <a
+            class="premier-echange__direct"
+            href={u(GHL.bookingPage)}
+            data-track={TRACK.booking}
+            data-track-label="formulaire-premier-echange"
+          >
+            Vous préférez choisir un créneau directement ?
+          </a>
+        )
+      }
+    </div>
+    <div class="premier-echange__card">
+      <h3>Un premier échange simple</h3>
+      <p>
+        Laissez-moi un message vocal ou un SMS avec votre prénom et ce qui vous amène. Je vous
+        rappellerai lorsque je serai disponible, afin de prendre le temps d’échanger avec vous.
+      </p>
+      <ReserverEnLigne />
+    </div>
+  </div>
+</section>
 
 <style>
   #premier-echange {

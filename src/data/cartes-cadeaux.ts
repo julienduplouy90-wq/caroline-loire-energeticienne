@@ -33,13 +33,13 @@ export const CARTE_CADEAU_FORMULES = [
     id: 'soin',
     label: 'Soin énergétique',
     montant: `${PRICES.soin.full} €`,
-    detail: `Une séance de ${PRICES.soin.duration}, au cabinet ou à distance.`,
+    detail: `Tarif solidaire : ${PRICES.soin.solidaire} €. Une séance de ${PRICES.soin.duration}, au cabinet ou à distance.`,
   },
   {
     id: 'chamanisme',
     label: 'Chamanisme et énergies',
     montant: `${PRICES.chamanisme.full} €`,
-    detail: `Un accompagnement en profondeur de ${PRICES.chamanisme.duration}, au cabinet.`,
+    detail: `Tarif solidaire : ${PRICES.chamanisme.solidaire} €. Au cabinet : ${PRICES.chamanisme.duration}. À distance : ${PRICES.soin.full} € / ${PRICES.soin.solidaire} € solidaire.`,
   },
   {
     id: 'libre',
@@ -49,7 +49,17 @@ export const CARTE_CADEAU_FORMULES = [
   },
 ] as const;
 
-/** Libellés du champ « Formule » du formulaire de commande. */
-export const CARTE_CADEAU_CHOIX = CARTE_CADEAU_FORMULES.map((f) =>
-  f.id === 'libre' ? 'Montant libre (à préciser dans le message)' : `${f.label} — ${f.montant}`,
-);
+/**
+ * Libellés du champ « Formule » du formulaire de commande : chaque séance
+ * au tarif plein et au tarif solidaire, le chamanisme à distance étant au
+ * tarif du soin énergétique (séance plus courte).
+ */
+export const CARTE_CADEAU_CHOIX = [
+  `Séance énergétique — ${PRICES.soin.full} €`,
+  `Séance énergétique solidaire — ${PRICES.soin.solidaire} €`,
+  `Chamanisme et énergies au cabinet — ${PRICES.chamanisme.full} €`,
+  `Chamanisme et énergies au cabinet solidaire — ${PRICES.chamanisme.solidaire} €`,
+  `Chamanisme et énergies à distance — ${PRICES.soin.full} €`,
+  `Chamanisme et énergies à distance solidaire — ${PRICES.soin.solidaire} €`,
+  'Montant libre (à préciser dans le message)',
+];

@@ -36,8 +36,8 @@ const etapes = [
   },
   {
     n: '03',
-    t: 'Vous recevez la carte, prête à offrir',
-    d: 'Je prépare une carte au nom de la personne, avec votre mot si vous le souhaitez, et je vous l’envoie par e-mail, prête à imprimer ou à transférer.',
+    t: 'Vous recevez le PDF à imprimer',
+    d: 'Je vous envoie la carte cadeau à imprimer au format PDF. Vous l’imprimez, puis vous la complétez vous-même avant de l’offrir.',
   },
 ];
 ---
@@ -46,7 +46,7 @@ const etapes = [
   <PageHero
     eyebrow="Cartes cadeaux"
     title="Offrir un temps pour soi"
-    text="Un soin énergétique, une séance de chamanisme ou un montant libre : la carte cadeau permet d’offrir une vraie parenthèse à quelqu’un qui en a besoin — même si vous êtes loin."
+    text="Un soin énergétique, une séance de chamanisme, un tarif solidaire ou un montant libre : la carte cadeau permet d’offrir une vraie parenthèse à quelqu’un qui en a besoin — même si vous êtes loin."
   />
 
   <section class="px-4 py-12 md:px-6 md:py-16">
@@ -111,8 +111,8 @@ const etapes = [
         <span class="accent-bar mt-3" aria-hidden="true"></span>
         <p class="mt-4 text-sm leading-relaxed text-ink/80 md:text-base">
           Laissez-moi vos coordonnées et la formule choisie : je reviens vers vous rapidement pour
-          le règlement, puis je prépare la carte. Vous pouvez aussi tout faire par téléphone ou par
-          SMS au <a href={SITE.phoneHref} class="font-medium text-forest underline underline-offset-4"
+          le règlement, puis je vous envoie la carte cadeau à imprimer au format PDF. Vous pouvez aussi
+          tout faire par téléphone ou par SMS au <a href={SITE.phoneHref} class="font-medium text-forest underline underline-offset-4"
             >{SITE.phone}</a
           >.
         </p>
@@ -121,7 +121,7 @@ const etapes = [
           <p class="font-medium text-forest">Vous avez reçu une carte cadeau ?</p>
           <p class="mt-2">
             Il ne reste qu’à <a
-              href={u('/reservation')}
+              href={u('/contact')}
               class="font-medium text-forest underline underline-offset-4">réserver votre séance</a
             > : au cabinet, présentez simplement votre carte ; à distance, indiquez le code inscrit
             sur la carte au moment de la réservation.
@@ -170,9 +170,11 @@ const etapes = [
             </label>
             <label class="block text-sm">
               <span class="font-medium text-forest"
-                >Téléphone <span class="font-normal text-slate-soft">(facultatif)</span></span
+                >Téléphone *</span
               >
               <input
+                required
+                type="tel"
                 name="telephone"
                 autocomplete="tel"
                 class="mt-1.5 w-full rounded-xl border border-line bg-white px-3 py-2.5 outline-none focus:border-forest focus:ring-2 focus:ring-forest/40"
@@ -193,20 +195,8 @@ const etapes = [
 
           <label class="mt-4 block text-sm">
             <span class="font-medium text-forest"
-              >Pour qui ? <span class="font-normal text-slate-soft"
-                >(prénom de la personne, facultatif)</span
-              ></span
-            >
-            <input
-              name="beneficiaire"
-              class="mt-1.5 w-full rounded-xl border border-line bg-white px-3 py-2.5 outline-none focus:border-forest focus:ring-2 focus:ring-forest/40"
-            />
-          </label>
-
-          <label class="mt-4 block text-sm">
-            <span class="font-medium text-forest"
               >Votre message <span class="font-normal text-slate-soft"
-                >(un mot à inscrire sur la carte, un montant libre, une question…)</span
+                >(montant libre, question ou précision utile…)</span
               ></span
             >
             <textarea

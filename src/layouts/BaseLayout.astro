@@ -14,9 +14,23 @@ interface Props {
   image?: string;
   /** JSON-LD supplémentaire injecté dans le <head>. */
   jsonLd?: Record<string, unknown>;
+  /** Page à exclure de l'index même quand le site est indexable (ex. 404). */
+  noindex?: boolean;
+  /** Titre et description des partages (Open Graph, X) s'ils diffèrent de la page. */
+  socialTitle?: string;
+  socialDescription?: string;
 }
 
-const { title, description, image = IMG.caroline, jsonLd } = Astro.props;
+const {
+  title,
+  description,
+  image = IMG.caroline,
+  jsonLd,
+  noindex = false,
+  socialTitle = title,
+  socialDescription = description,
+} = Astro.props;
+const robots = INDEXABLE && !noindex ? 'index, follow' : 'noindex, nofollow';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
 ---
@@ -29,7 +43,7 @@ const ogImage = new URL(image, Astro.site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {!INDEXABLE && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="robots" content={robots} />
     <link rel="icon" type="image/png" href={asset('favicon.png')} />
     <link rel="apple-touch-icon" href={asset('images/monogram.png')} />
     <meta name="theme-color" content="#4DA0A8" />
@@ -37,13 +51,13 @@ const ogImage = new URL(image, Astro.site).href;
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={socialTitle} />
+    <meta property="og:description" content={socialDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={socialTitle} />
+    <meta name="twitter:description" content={socialDescription} />
     <meta name="twitter:image" content={ogImage} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -163,5 +177,8 @@ const ogImage = new URL(image, Astro.site).href;
         />
       )
     }
+
+    {/* Scripts propres à une page, placés en fin de page (ex. Réservation). */}
+    <slot name="fin-de-page" />
   </body>
 </html>

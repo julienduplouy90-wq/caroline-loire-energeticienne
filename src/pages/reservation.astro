@@ -2,197 +2,121 @@
 /*
  * Page de prise de rendez-vous.
  *
- * Cette page existait déjà en ligne mais avait été déposée dans public_html
- * en dehors du dépôt (comme l'intégration GoHighLevel) : elle est reprise ici
- * pour être versionnée, et refaite dans la charte du site.
+ * Octobre 2026 : réservation via TidyCal (src/data/reservation.ts). Un menu
+ * déroulant choisit la séance ; seul le calendrier correspondant est
+ * affiché. Le règlement se fait ensuite directement avec Caroline.
  *
- * Ce qui la rendait difficile à lire : les deux calendriers étaient repliés
- * dans des accordéons, donc on arrivait sur une page de réservation sans voir
- * un seul créneau. Ici, le format « au cabinet » est ouvert d'emblée et la
- * bascule se fait par deux onglets. Le calendrier « à distance » ne se charge
- * qu'au premier clic, pour ne pas peser sur l'arrivée.
- *
- * Les informations pratiques (jours, horaires, paiement, tarifs) viennent de
- * la page d'origine : ne pas les modifier sans vérifier auprès de Caroline.
+ * Les informations pratiques (jours, horaires, tarifs) viennent de
+ * src/data/site.ts et contenu.json : ne pas les modifier sans vérifier
+ * auprès de Caroline.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import { PRICES, SITE, u } from '../data/site';
-import { GHL } from '../data/ghl';
+import { PRICES, SITE } from '../data/site';
+import { ORDRE_CALENDRIERS, SEANCES_EN_LIGNE, TIDYCAL_EMBED_SCRIPT } from '../data/reservation';
 
-const title = 'Prendre rendez-vous | Caroline Loire à Bagnères-de-Bigorre';
+const title = 'Réserver une séance en ligne | Caroline Loire à Bagnères-de-Bigorre';
 const description =
-  'Réservez votre séance avec Caroline Loire : au cabinet à Bagnères-de-Bigorre, règlement sur place, ou à distance avec paiement sécurisé.';
+  'Réservez une séance avec Caroline Loire à Bagnères-de-Bigorre ou à distance via TidyCal. Séance énergétique, chamanisme ou séance enfant.';
+const socialTitle = 'Prendre rendez-vous | Caroline Loire à Bagnères-de-Bigorre';
+const socialDescription =
+  'Réservez votre séance avec Caroline : au cabinet à Bagnères-de-Bigorre ou à distance.';
 
-const formats = [
+const { soin, chamanisme, soinEnfant } = PRICES;
+
+const tarifs = [
   {
-    id: 'cabinet',
-    onglet: 'Au cabinet',
-    titre: 'Au cabinet, à Bagnères-de-Bigorre',
-    jours: 'Lundi et mercredi 9 h 30 – 16 h 30 · Samedi 10 h 30 – 18 h 30',
-    reperes: [
-      `Soin énergétique · ${PRICES.soin.duration} · ${PRICES.soin.full} €`,
-      `Chamanisme et énergies · ${PRICES.chamanisme.duration} · ${PRICES.chamanisme.full} €`,
-      'Règlement sur place',
-    ],
-    texte: `Vous êtes accueilli(e) au ${SITE.fullAddress}. Le règlement se fait directement au cabinet, en fin de séance.`,
-    src: GHL.booking,
-    iframeTitre: 'Créneaux disponibles pour une séance au cabinet',
+    titre: 'Séance énergétique',
+    texte: `${soin.duration}, au cabinet ou à distance : ${soin.full} €. Tarif solidaire avec le code SOLIDAIRE : ${soin.solidaire} €.`,
   },
   {
-    id: 'distance',
-    onglet: 'À distance',
-    titre: 'À distance, depuis chez vous',
-    jours: 'Mardi, jeudi et vendredi · 9 h – 11 h 30 et 14 h 30 – 16 h 30',
-    reperes: [
-      `Soin énergétique · ${PRICES.soin.full} € ou ${PRICES.soin.solidaire} € solidaire`,
-      `Chamanisme et énergies, format court · ${PRICES.soin.full} € ou ${PRICES.soin.solidaire} € solidaire`,
-      'Paiement en ligne sécurisé',
-    ],
-    texte:
-      'Vous choisissez une séance énergétique ou une séance chamanisme et énergies, puis le tarif qui vous convient. La séance commence par un échange téléphonique, et se termine par un rappel.',
-    src: GHL.bookingRemote,
-    iframeTitre: 'Créneaux disponibles pour une séance à distance',
+    titre: 'Chamanisme',
+    texte: `Au cabinet : ${chamanisme.duration} : ${chamanisme.full} € / ${chamanisme.solidaire} € solidaire. À distance : ${soin.duration} : ${soin.full} € / ${soin.solidaire} € solidaire. Code SOLIDAIRE disponible.`,
+  },
+  {
+    titre: 'Séance enfant',
+    texte: `Séance énergétique ou chamanisme enfant, ${soinEnfant.duration} : ${soinEnfant.full} €.`,
   },
 ];
+
+const calendriers = ORDRE_CALENDRIERS.map((id) => SEANCES_EN_LIGNE.find((s) => s.id === id)!);
+const premiere = SEANCES_EN_LIGNE[0].id;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  socialTitle={socialTitle}
+  socialDescription={socialDescription}
+>
   <PageHero
     eyebrow="Prendre rendez-vous"
-    title="Choisissez le format qui vous convient"
-    text="Les créneaux affichés ci-dessous sont les disponibilités réelles de Caroline. Il ne reste qu’à choisir l’heure qui vous arrange."
+    title="Réservez votre séance avec Caroline"
+    text="Choisissez directement votre séance, votre créneau et le format qui vous convient. Les séances adultes sont séparées entre cabinet et distance afin de proposer uniquement les bons horaires. La réservation se fait via le calendrier ; le règlement se fait ensuite directement avec moi, selon le format de séance choisi."
   />
 
   <section class="px-4 py-10 md:px-6 md:py-14">
-    <div class="mx-auto max-w-4xl">
-      <!-- Onglets : cabinet ouvert par défaut, distance chargé au premier clic. -->
-      <div
-        class="flex gap-2 rounded-full border border-line bg-sand/60 p-1.5"
-        role="tablist"
-        aria-label="Format de la séance"
-      >
-        {
-          formats.map((f, i) => (
-            <button
-              type="button"
-              role="tab"
-              id={`onglet-${f.id}`}
-              aria-controls={`panneau-${f.id}`}
-              aria-selected={i === 0 ? 'true' : 'false'}
-              tabindex={i === 0 ? 0 : -1}
-              data-onglet={f.id}
-              class="flex-1 rounded-full px-4 py-3 text-sm font-semibold text-forest transition hover:bg-white aria-selected:bg-forest aria-selected:text-white aria-selected:shadow-sm"
-            >
-              {f.onglet}
-            </button>
-          ))
-        }
-      </div>
+    <div class="mx-auto max-w-5xl">
+      <div class="rounded-3xl border border-line border-t-2 border-t-peach bg-white p-4 shadow-sm md:p-6">
+        <div class="mb-5 rounded-2xl border border-line bg-sand/70 p-4 text-sm leading-relaxed text-ink/80">
+          <p class="font-semibold text-forest">Horaires des séances</p>
+          <p class="mt-2">Au cabinet : {SITE.hours.detailCabinet}.</p>
+          <p class="mt-2">À distance : {SITE.hours.detailDistance}.</p>
+        </div>
 
-      {
-        formats.map((f, i) => (
-          <div
-            id={`panneau-${f.id}`}
-            role="tabpanel"
-            aria-labelledby={`onglet-${f.id}`}
-            hidden={i !== 0}
-            class="mt-6"
-          >
-            <div class="rounded-3xl border border-line border-t-2 border-t-peach bg-white p-6 shadow-sm md:p-8">
-              <h2 class="font-display text-2xl text-forest md:text-3xl">{f.titre}</h2>
-
-              <p class="mt-4 flex items-center gap-2.5 text-sm font-semibold text-peach-deep">
-                <svg
-                  class="h-4 w-4 shrink-0"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M12 7v5l3.2 2" />
-                </svg>
-                {f.jours}
-              </p>
-
-              <ul class="mt-4 flex flex-wrap gap-2">
-                {f.reperes.map((r) => (
-                  <li class="rounded-full border border-peach/40 bg-peach/15 px-3 py-1.5 text-xs font-medium text-forest">
-                    {r}
-                  </li>
-                ))}
-              </ul>
-
-              <p class="mt-4 text-sm leading-relaxed text-ink/80 md:text-base">{f.texte}</p>
-
-              <div class="mt-6 overflow-hidden rounded-2xl border border-line bg-white">
-                <iframe
-                  class="block h-[44rem] w-full border-0 md:h-[46rem]"
-                  title={f.iframeTitre}
-                  src={i === 0 ? f.src : undefined}
-                  data-src={f.src}
-                  loading="lazy"
-                />
+        <div class="mb-5 grid gap-3 text-sm text-ink/80 md:grid-cols-3">
+          {
+            tarifs.map((t) => (
+              <div class="rounded-2xl bg-sand/70 p-4">
+                <p class="font-semibold text-forest">{t.titre}</p>
+                <p class="mt-1">{t.texte}</p>
               </div>
-            </div>
+            ))
+          }
+        </div>
+
+        <div class="mb-5 rounded-2xl border border-line bg-white p-4 text-sm leading-relaxed text-ink/80">
+          <p class="font-semibold text-forest">Code solidaire</p>
+          <p class="mt-1">
+            Un tarif solidaire est disponible sur les séances adultes avec le code SOLIDAIRE.
+          </p>
+          <p class="mt-2">
+            Si les créneaux proposés ne conviennent pas, vous pouvez me laisser un message sur mon
+            répondeur ou m’envoyer un SMS afin que je puisse vous rappeler pour un échange.
+          </p>
+        </div>
+
+        <div class="overflow-hidden rounded-2xl border border-line bg-white">
+          <div class="mb-5 rounded-2xl border border-line bg-sand/60 p-4">
+            <label for="booking-type-select" class="block text-sm font-semibold text-forest">
+              Choisissez votre séance
+            </label>
+            <select
+              id="booking-type-select"
+              class="mt-2 w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink shadow-sm focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/20"
+            >
+              {SEANCES_EN_LIGNE.map((s) => <option value={s.id}>{s.label}</option>)}
+            </select>
           </div>
-        ))
-      }
+          {
+            calendriers.map((s) => (
+              <div data-booking-panel={s.id} hidden={s.id !== premiere}>
+                <div class="tidycal-embed" data-path={s.path} />
+              </div>
+            ))
+          }
+          <script is:inline src={TIDYCAL_EMBED_SCRIPT} async></script>
+        </div>
 
-      <p class="mt-8 text-center text-sm leading-relaxed text-slate-soft">
-        Vous avez reçu une <a
-          href={u('/cartes-cadeaux')}
-          class="font-medium text-forest underline underline-offset-4">carte cadeau</a
-        > ? Au cabinet, présentez-la simplement ; à distance, indiquez son code au moment de la
-        réservation.
-      </p>
-
-      <p class="mt-4 text-center text-sm leading-relaxed text-slate-soft">
-        Un rendez-vous pour un enfant, le tarif solidaire au cabinet, ou simplement une question
-        avant de réserver ?{' '}
-        <a href={u('/contact')} class="font-medium text-forest underline underline-offset-4">
-          Écrivez-moi
-        </a>{' '}
-        ou appelez-moi au{' '}
-        <a href={SITE.phoneHref} class="font-medium text-forest underline underline-offset-4">
-          {SITE.phone}
-        </a>{' '}
-        — je réponds facilement aux SMS.
-      </p>
+        <p class="mt-5 text-center text-sm leading-relaxed text-slate-soft">
+          Une question avant de réserver ? Laissez-moi un message sur mon répondeur ou envoyez-moi un
+          SMS au <a href={SITE.phoneHref} class="font-medium text-forest underline underline-offset-4"
+            >{SITE.phone}</a
+          > afin que je puisse vous rappeler pour un échange.
+        </p>
+      </div>
     </div>
   </section>
+
+  <script is:inline slot="fin-de-page">document.addEventListener('DOMContentLoaded',function(){var select=document.getElementById('booking-type-select');if(!select)return;var panels=document.querySelectorAll('[data-booking-panel]');function showSelected(){panels.forEach(function(panel){panel.hidden=panel.getAttribute('data-booking-panel')!==select.value;});}select.addEventListener('change',showSelected);showSelected();});</script>
 </BaseLayout>
-
-<script>
-  const onglets = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-onglet]'));
-
-  const activer = (cible: HTMLButtonElement) => {
-    for (const onglet of onglets) {
-      const actif = onglet === cible;
-      onglet.setAttribute('aria-selected', String(actif));
-      onglet.tabIndex = actif ? 0 : -1;
-      const panneau = document.getElementById(`panneau-${onglet.dataset.onglet}`);
-      if (!panneau) continue;
-      panneau.hidden = !actif;
-      // Le second calendrier n'est demandé qu'à sa première ouverture.
-      const cadre = panneau.querySelector<HTMLIFrameElement>('iframe[data-src]');
-      if (actif && cadre && !cadre.getAttribute('src')) {
-        cadre.setAttribute('src', cadre.dataset.src ?? '');
-      }
-    }
-  };
-
-  onglets.forEach((onglet, i) => {
-    onglet.addEventListener('click', () => activer(onglet));
-    onglet.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      e.preventDefault();
-      const pas = e.key === 'ArrowRight' ? 1 : -1;
-      const suivant = onglets[(i + pas + onglets.length) % onglets.length];
-      activer(suivant);
-      suivant.focus();
-    });
-  });
-</script>
