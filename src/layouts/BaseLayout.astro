@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileBar from '../components/MobileBar.astro';
 import BadgeAvis from '../components/BadgeAvis.astro';
-import { IMG, INDEXABLE, SITE, asset } from '../data/site';
+import { IMG, INDEXABLE, SITE, asset, u } from '../data/site';
 import { ANALYTICS } from '../data/analytics';
 import { GHL } from '../data/ghl';
 
@@ -12,8 +12,12 @@ interface Props {
   title: string;
   description: string;
   image?: string;
-  /** JSON-LD supplémentaire injecté dans le <head>. */
-  jsonLd?: Record<string, unknown>;
+  /** JSON-LD supplémentaire injecté dans le <head> (un objet ou une liste). */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Maillons intermédiaires du fil d'Ariane (JSON-LD), entre l'accueil et la page. */
+  crumbs?: { name: string; to: string }[];
+  /** Nom de la page dans le fil d'Ariane (par défaut : début du titre, avant « | »). */
+  crumbName?: string;
   /** Page à exclure de l'index même quand le site est indexable (ex. 404). */
   noindex?: boolean;
   /** Titre et description des partages (Open Graph, X) s'ils diffèrent de la page. */
@@ -26,6 +30,8 @@ const {
   description,
   image = IMG.caroline,
   jsonLd,
+  crumbs = [],
+  crumbName = title.split(' | ')[0],
   noindex = false,
   socialTitle = title,
   socialDescription = description,
@@ -33,6 +39,23 @@ const {
 const robots = INDEXABLE && !noindex ? 'index, follow' : 'noindex, nofollow';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
+
+// Fil d'Ariane structuré (BreadcrumbList) sur toutes les pages indexables sauf l'accueil.
+const isHome = Astro.url.pathname === u('/');
+const breadcrumb =
+  !isHome && !noindex
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [{ name: 'Accueil', to: '/' }, ...crumbs].map((c, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: c.name,
+          item: new URL(u(c.to), Astro.site).href,
+        })).concat([{ '@type': 'ListItem', position: crumbs.length + 2, name: crumbName, item: canonical }]),
+      }
+    : null;
+const ldBlocks = [...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []), ...(breadcrumb ? [breadcrumb] : [])];
 ---
 
 <!doctype html>
@@ -67,7 +90,7 @@ const ogImage = new URL(image, Astro.site).href;
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
     />
 
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {ldBlocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>

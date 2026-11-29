@@ -122,13 +122,16 @@ export const TAMBOULOUP = {
   site: 'https://tambouloup.fr/',
   formation: 'https://tambouloup.fr/formation-chamanisme/',
   guide: 'https://tambouloup.fr/alexandre/',
+  /** Site d'ostéopathe d'Alexandre (même adresse de cabinet que Caroline). */
+  osteo: 'https://alexandre-godgenger.fr/',
   faq: 'https://tambouloup.fr/faq/',
   rappel: 'https://tambouloup.fr/rappel/',
   animator: 'Alexandre Godgenger',
   phone: '06 64 97 77 49',
   phoneHref: 'tel:+33664977749',
   place: 'Au Mélilot, chemin des Humas, 65200 Gerde',
-  price: '150 €',
+  /** Tarif aligné sur tambouloup.fr (passé de 150 € à 120 € le 29/10/2026). */
+  price: '120 €',
   duration: 'deux jours — samedi et dimanche, de 12 h à 18 h',
 };
 
@@ -172,3 +175,13 @@ export const PRICES = contenu.tarifs;
  * protocole qu'elle n'a pas validé.
  */
 export const RYTHME_CONSEILLE = contenu.accompagnement.rythmeConseille;
+
+/**
+ * Identifiants des entités schema.org, partagés par toutes les pages : le
+ * cabinet (fiche locale) et Caroline (la praticienne). Les pages y renvoient
+ * par `@id` au lieu de redéclarer l'entreprise à chaque fois.
+ */
+export const SCHEMA_IDS = {
+  business: 'https://carolineloire-energeticienne.fr/#cabinet',
+  person: 'https://carolineloire-energeticienne.fr/#caroline',
+};

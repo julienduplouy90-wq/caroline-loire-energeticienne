@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { IMG, SITE, u, asset } from '../data/site';
+import { IMG, SCHEMA_IDS, SITE, TAMBOULOUP, asset, u } from '../data/site';
 import page from '../data/pages/a-propos.json';
 
 const title = 'À propos de Caroline Loire | Énergéticienne Bagnères-de-Bigorre';
@@ -17,9 +17,29 @@ const qualifications = [
   'Formations : lithothérapie, Shamballa, LaHoChi',
   'Cabinet à Bagnères-de-Bigorre',
 ];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: new URL(u('/a-propos'), Astro.site).href,
+  inLanguage: 'fr-FR',
+  mainEntity: {
+    '@type': 'Person',
+    '@id': SCHEMA_IDS.person,
+    name: SITE.name,
+    jobTitle: SITE.tagline,
+    image: new URL(IMG.caroline, Astro.site).href,
+    url: new URL(u('/a-propos'), Astro.site).href,
+    worksFor: { '@id': SCHEMA_IDS.business },
+    workLocation: { '@type': 'Place', address: SITE.fullAddress },
+    hasCredential: qualifications.slice(0, 4).map((q) => ({ '@type': 'EducationalOccupationalCredential', name: q })),
+    knowsAbout: ['Soin énergétique', 'Chamanisme', 'Reiki Usui', 'Shamballa', 'LaHoChi', 'Lithothérapie', 'Hypnose ericksonienne'],
+    colleague: { '@type': 'Person', '@id': 'https://alexandre-godgenger.fr/#alexandre', name: 'Alexandre Godgenger', url: TAMBOULOUP.osteo },
+    sameAs: [SITE.instagram, SITE.facebook],
+  },
+};
 ---
 
-<BaseLayout title={title} description={description} image={IMG.caroline}>
+<BaseLayout title={title} description={description} image={IMG.caroline} jsonLd={jsonLd}>
   <PageHero
     eyebrow={page.surtitre}
     title={page.titre}

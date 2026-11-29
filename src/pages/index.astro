@@ -5,7 +5,7 @@ import Faq from '../components/Faq.astro';
 import GoogleRating from '../components/GoogleRating.astro';
 import TambouloupTeaser from '../components/TambouloupTeaser.astro';
 import PremierEchange from '../components/PremierEchange.astro';
-import { GOOGLE_RATING, IMG, PRICES, SITE, u } from '../data/site';
+import { GOOGLE_RATING, IMG, PRICES, SCHEMA_IDS, SITE, u } from '../data/site';
 import { TRACK, systemeHref } from '../data/systeme';
 import page from '../data/pages/accueil.json';
 
@@ -13,43 +13,60 @@ const title = 'Caroline Loire | Énergéticienne à Bagnères-de-Bigorre';
 const description =
   'Soins énergétiques, chamanisme et formations Reiki à Bagnères-de-Bigorre. Un accompagnement humain pour vous recentrer, dans les Hautes-Pyrénées.';
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'HealthAndBeautyBusiness',
-  name: SITE.name,
-  description,
-  url: new URL(u('/'), Astro.site).href,
-  image: new URL(IMG.caroline, Astro.site).href,
-  telephone: SITE.phoneE164,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: SITE.address,
-    postalCode: SITE.zip,
-    addressLocality: SITE.city,
-    addressRegion: SITE.region,
-    addressCountry: 'FR',
-  },
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Wednesday'],
-      opens: '09:30',
-      closes: '16:30',
+/*
+ * Fiche locale du cabinet. Pas d'`openingHoursSpecification` : depuis
+ * septembre 2026 les séances sont « sur rendez-vous » (voir SITE.hours), et
+ * des horaires fixes dans les données structurées seraient faux pour Google.
+ */
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': ['HealthAndBeautyBusiness', 'LocalBusiness'],
+    '@id': SCHEMA_IDS.business,
+    name: SITE.name,
+    alternateName: `${SITE.name}, énergéticienne`,
+    description,
+    url: new URL(u('/'), Astro.site).href,
+    image: new URL(IMG.caroline, Astro.site).href,
+    logo: new URL(IMG.logo, Astro.site).href,
+    telephone: SITE.phoneE164,
+    priceRange: `${PRICES.soinEnfant.full} € – ${PRICES.chamanisme.full} €`,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: SITE.address,
+      postalCode: SITE.zip,
+      addressLocality: SITE.city,
+      addressRegion: SITE.region,
+      addressCountry: 'FR',
     },
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Saturday'],
-      opens: '10:30',
-      closes: '18:30',
+    areaServed: [
+      { '@type': 'City', name: SITE.city },
+      { '@type': 'AdministrativeArea', name: SITE.region },
+    ],
+    founder: { '@id': SCHEMA_IDS.person },
+    knowsAbout: ['Soin énergétique', 'Chamanisme', 'Reiki', 'Shamballa', 'LaHoChi', 'Lithothérapie', 'Radiesthésie', 'Fleurs de Bach', 'Hypnose ericksonienne'],
+    makesOffer: [
+      { '@type': 'Offer', name: 'Soin énergétique', price: PRICES.soin.full, priceCurrency: 'EUR', url: new URL(u('/soins-energetiques'), Astro.site).href },
+      { '@type': 'Offer', name: 'Séance de chamanisme et énergies', price: PRICES.chamanisme.full, priceCurrency: 'EUR', url: new URL(u('/chamanisme'), Astro.site).href },
+      { '@type': 'Offer', name: 'Formation Reiki — premier degré', price: PRICES.reiki1, priceCurrency: 'EUR', url: new URL(u('/formations-reiki'), Astro.site).href },
+    ],
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: GOOGLE_RATING.score,
+      reviewCount: GOOGLE_RATING.count,
     },
-  ],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: GOOGLE_RATING.score,
-    reviewCount: GOOGLE_RATING.count,
+    sameAs: [SITE.instagram, SITE.facebook],
   },
-  sameAs: [SITE.instagram, SITE.facebook],
-};
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': 'https://carolineloire-energeticienne.fr/#site',
+    url: new URL(u('/'), Astro.site).href,
+    name: SITE.name,
+    inLanguage: 'fr-FR',
+    publisher: { '@id': SCHEMA_IDS.business },
+  },
+];
 
 const situations = [
   {
@@ -252,7 +269,19 @@ const badges = [
 ];
 ---
 
-<BaseLayout title={title} description={description} image={IMG.caroline} jsonLd={jsonLd}>
+<BaseLayout
+  title={title}
+  description={description}
+  image={IMG.caroline}
+  jsonLd={[
+    ...jsonLd,
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ]}
+>
   <!-- HERO -->
   <section class="relative overflow-hidden pt-24 md:pt-28">
     <div

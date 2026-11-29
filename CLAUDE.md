@@ -4,11 +4,8 @@ Site vitrine de **Caroline Loire**, énergéticienne, praticienne en chamanisme 
 enseignante à Bagnères-de-Bigorre (Hautes-Pyrénées).
 
 Reprise de l'ancien site Hostinger Horizons (React + PocketBase) en site **statique Astro**,
-hébergé chez **Hostinger** sur le domaine temporaire de Caroline.
-
-**Interdit : toucher au WordPress historique** (`carolineloire-energeticienne.fr`, o2switch) —
-ni DNS, ni redirection, ni référence comme domaine cible. Il reste le site de référence tant que
-Julien et Caroline n'ont pas décidé autrement ; ce site est donc en `noindex` (`INDEXABLE`).
+hébergé chez **Hostinger** sur le domaine définitif **https://carolineloire-energeticienne.fr**
+(bascule faite à l'automne 2026 : le site est indexable, `INDEXABLE = true`).
 
 ## Stack
 
@@ -16,9 +13,10 @@ Julien et Caroline n'ont pas décidé autrement ; ce site est donc en `noindex` 
 | -------------- | ----------------------------------------------------------------------- |
 | Framework      | Astro 7 (sortie statique, zéro JS par défaut)                            |
 | Styles         | Tailwind CSS 4 via `@tailwindcss/vite`, thème dans `src/styles/global.css` |
-| Hébergement    | Hostinger, domaine temporaire `purple-raven-386267.hostingersite.com`. GitHub Actions pousse `dist/` sur la branche `hostinger` ; hPanel → Git la déploie dans `public_html` (webhook). Aucun secret. |
-| URLs           | Racine du domaine, **barre oblique finale** (`/tarifs/`) ; `.htaccess` : HTTPS, 404, cache — aucune redirection de domaine |
-| Indexation     | `INDEXABLE = false` (`src/data/site.ts`) → `noindex` + `robots.txt` Disallow tant que le domaine est temporaire |
+| Hébergement    | Hostinger, domaine `carolineloire-energeticienne.fr` (www → 301 vers le domaine nu). GitHub Actions pousse `dist/` sur la branche `hostinger` ; hPanel → Git la déploie dans `public_html` (webhook). Aucun secret. |
+| URLs           | Racine du domaine, **barre oblique finale** (`/tarifs/`) ; `.htaccess` : HTTPS, www → domaine nu, 404, cache |
+| Indexation     | `INDEXABLE = true` (`src/data/site.ts`). Pages juridiques et 404 en `noindex` (prop `noindex`) et hors sitemap |
+| SEO            | JSON-LD : fiche cabinet + Caroline (`SCHEMA_IDS`, liés par `@id`), Service/Course/FAQPage selon la page, `BreadcrumbList` automatique dans `BaseLayout` (props `crumbs`, `crumbName`). Réservation : TidyCal (`src/data/reservation.ts`) |
 | Formulaire     | Embed Systeme.io si `SYSTEME_CONTACT_FORM_EMBED` est renseigné ; sinon le formulaire du site poste sur `public/envoi-message.php` (PHP Hostinger), qui envoie le message à la boîte de Caroline. Aucune adresse e-mail n'est affichée sur le site. |
 | Conversion     | Systeme.io (calendrier, CRM, emails) — config `src/data/systeme.ts`, doc `docs/systeme-io/` |
 | Mesure         | Aucun outil chargé par défaut ; événements `clic_prendre_rdv`, `clic_reiki`, `clic_formation`, `formulaire_envoye` émis via `data-track` / `window.clTrack` (GA4 optionnel dans `src/data/analytics.ts`) |
@@ -80,8 +78,8 @@ Typographie : **Poppins** pour les titres (`font-display`), **Inter** pour le te
 - **Liens internes** : toujours `u('/chemin')` depuis `src/data/site.ts` (ajoute la barre oblique
   finale attendue par `trailingSlash: 'always'`) — jamais de `href` brut. Pour les fichiers de
   `public/`, utiliser `asset('...')`.
-- **Anciennes URLs WordPress** : aucune redirection à écrire tant que ce site n'est pas sur le
-  domaine historique (et ce n'est pas prévu).
+- **Anciennes URLs WordPress** : le site occupe désormais le domaine historique ; si d'anciennes
+  adresses WordPress remontent en 404 dans la Search Console, les rediriger en 301 dans `public/.htaccess`.
 - **Données centralisées** : coordonnées, navigation et tarifs dans `src/data/site.ts` ;
   contenu des pages Ressources dans `src/data/resources.ts` ; URLs et réglages Systeme.io dans
   `src/data/systeme.ts` ; formules et lien de paiement des cartes cadeaux dans

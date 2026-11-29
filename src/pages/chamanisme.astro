@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import TambouloupTeaser from '../components/TambouloupTeaser.astro';
-import { IMG, PRICES, SITE, u, asset } from '../data/site';
+import { IMG, PRICES, SCHEMA_IDS, SITE, asset, u } from '../data/site';
 import { TRACK, systemeHref } from '../data/systeme';
 import page from '../data/pages/chamanisme.json';
 
@@ -29,9 +29,24 @@ const soins = [
     d: 'Destiné uniquement aux personnes défuntes, pour les accompagner vers le monde d’en haut. Je ne le pratique jamais en cabinet.',
   },
 ];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Séance de chamanisme et énergies',
+  serviceType: 'Chamanisme (animal de pouvoir, extraction, recouvrement d’âme)',
+  description,
+  url: new URL(u('/chamanisme'), Astro.site).href,
+  provider: { '@id': SCHEMA_IDS.business },
+  areaServed: [{ '@type': 'City', name: SITE.city }, { '@type': 'AdministrativeArea', name: SITE.region }],
+  availableChannel: { '@type': 'ServiceChannel', serviceLocation: { '@type': 'Place', address: SITE.fullAddress } },
+  offers: [
+    { '@type': 'Offer', price: PRICES.chamanisme.full, priceCurrency: 'EUR', description: `Tarif normal, ${PRICES.chamanisme.duration}` },
+    { '@type': 'Offer', price: PRICES.chamanisme.solidaire, priceCurrency: 'EUR', description: 'Tarif solidaire' },
+  ],
+};
 ---
 
-<BaseLayout title={title} description={description} image={IMG.dreamcatcher}>
+<BaseLayout title={title} description={description} image={IMG.dreamcatcher} jsonLd={jsonLd}>
   <PageHero
     eyebrow={page.surtitre}
     title={page.titre}

@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { IMG, PRICES, RYTHME_CONSEILLE, SITE, u, asset } from '../data/site';
+import { IMG, PRICES, RYTHME_CONSEILLE, SCHEMA_IDS, SITE, asset, u } from '../data/site';
 import { TRACK, systemeHref } from '../data/systeme';
 import page from '../data/pages/soins-energetiques.json';
 
@@ -42,9 +42,24 @@ const outils = [
   ['/lithotherapie', 'Lithothérapie'],
   ['/oracles', 'Oracles'],
 ];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Soin énergétique',
+  serviceType: 'Soin énergétique (Reiki, Shamballa, LaHoChi)',
+  description,
+  url: new URL(u('/soins-energetiques'), Astro.site).href,
+  provider: { '@id': SCHEMA_IDS.business },
+  areaServed: [{ '@type': 'City', name: SITE.city }, { '@type': 'AdministrativeArea', name: SITE.region }],
+  availableChannel: { '@type': 'ServiceChannel', serviceLocation: { '@type': 'Place', address: SITE.fullAddress } },
+  offers: [
+    { '@type': 'Offer', price: PRICES.soin.full, priceCurrency: 'EUR', description: `Tarif normal, ${PRICES.soin.duration}` },
+    { '@type': 'Offer', price: PRICES.soin.solidaire, priceCurrency: 'EUR', description: 'Tarif solidaire' },
+  ],
+};
 ---
 
-<BaseLayout title={title} description={description} image={IMG.soin}>
+<BaseLayout title={title} description={description} image={IMG.soin} jsonLd={jsonLd}>
   <PageHero
     eyebrow={page.surtitre}
     title={page.titre}

@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { IMG, PRICES, asset } from '../data/site';
+import { IMG, PRICES, SCHEMA_IDS, SITE, asset, u } from '../data/site';
 import { TRACK, hasSysteme, systemeHref, type SystemeKey } from '../data/systeme';
 import page from '../data/pages/formations-reiki.json';
 
@@ -51,9 +51,27 @@ const levels = [
     ],
   },
 ];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: 'Formation Reiki Usui — trois degrés',
+  description,
+  url: new URL(u('/formations-reiki'), Astro.site).href,
+  inLanguage: 'fr',
+  provider: { '@id': SCHEMA_IDS.business },
+  instructor: { '@id': SCHEMA_IDS.person },
+  hasCourseInstance: levels.map((l) => ({
+    '@type': 'CourseInstance',
+    name: l.title,
+    courseMode: 'onsite',
+    location: { '@type': 'Place', name: SITE.name, address: SITE.fullAddress },
+    offers: { '@type': 'Offer', price: l.price, priceCurrency: 'EUR', category: 'Paid' },
+  })),
+  offers: levels.map((l) => ({ '@type': 'Offer', name: l.title, price: l.price, priceCurrency: 'EUR', category: 'Paid' })),
+};
 ---
 
-<BaseLayout title={title} description={description} image={IMG.rituel}>
+<BaseLayout title={title} description={description} image={IMG.rituel} jsonLd={jsonLd}>
   <PageHero
     eyebrow={page.surtitre}
     title={page.titre}

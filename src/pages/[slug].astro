@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { RESOURCES_CONTENT } from '../data/resources';
-import { SITE, u } from '../data/site';
+import { RESOURCES, SITE, u } from '../data/site';
 import { TRACK, systemeHref } from '../data/systeme';
 
 export function getStaticPaths() {
@@ -14,9 +14,17 @@ export function getStaticPaths() {
 }
 
 const { resource } = Astro.props;
+// Maillage : les autres outils de la séance, pour circuler d'une pratique à l'autre.
+const autres = RESOURCES.filter((r) => r.to !== `/${resource.slug}`);
 ---
 
-<BaseLayout title={resource.title} description={resource.description} image={resource.image}>
+<BaseLayout
+  title={resource.title}
+  description={resource.description}
+  image={resource.image}
+  crumbs={[{ name: 'Ressources', to: '/ressources' }]}
+  crumbName={resource.h1}
+>
   <PageHero
     eyebrow="Ressource"
     title={resource.h1}
@@ -38,6 +46,32 @@ const { resource } = Astro.props;
           </div>
         ))
       }
+
+      <div data-reveal>
+        <span class="accent-bar mb-3" aria-hidden="true" />
+        <h2 class="font-display text-2xl text-forest">Les autres outils de la séance</h2>
+        <p class="mt-3 text-base leading-relaxed text-ink/85">
+          Ces pratiques se complètent au sein d’un{' '}
+          <a href={u('/soins-energetiques')} class="font-medium text-forest underline underline-offset-4">soin énergétique</a>{' '}
+          ou d’une{' '}
+          <a href={u('/chamanisme')} class="font-medium text-forest underline underline-offset-4">séance de chamanisme</a>{' '}
+          à Bagnères-de-Bigorre.
+        </p>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {
+            autres.map((r) => (
+              <li>
+                <a
+                  href={u(r.to)}
+                  class="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 py-2 text-sm text-forest transition hover:bg-sand"
+                >
+                  {r.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
 
       <div class="flex flex-wrap gap-3">
         <a
