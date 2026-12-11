@@ -115,3 +115,122 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ------------------------------------------------------------------
+   Corps des articles du blog (Markdown rendu dans .article-prose).
+   Mêmes tailles et couleurs que les pages du site : titres Poppins
+   bleu canard, texte ink/85, puces et numéros pêche.
+   ------------------------------------------------------------------ */
+.article-prose {
+  color: color-mix(in srgb, var(--color-ink) 85%, transparent);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.article-prose > * + * {
+  margin-top: 1.1rem;
+}
+
+.article-prose h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--color-forest);
+  font-size: 1.5rem;
+  line-height: 1.3;
+  margin-top: 2.75rem;
+}
+
+.article-prose h2::before {
+  content: '';
+  display: block;
+  width: 2.25rem;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--color-peach);
+  margin-bottom: 0.75rem;
+}
+
+.article-prose h3 {
+  font-family: var(--font-display);
+  color: var(--color-forest);
+  font-size: 1.2rem;
+  line-height: 1.35;
+  margin-top: 2rem;
+}
+
+.article-prose a {
+  color: var(--color-forest-deep);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.article-prose a:hover {
+  color: var(--color-peach-deep);
+}
+
+.article-prose strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.article-prose ul,
+.article-prose ol {
+  padding-left: 1.25rem;
+}
+
+.article-prose ul {
+  list-style: disc;
+}
+
+.article-prose ol {
+  list-style: decimal;
+}
+
+.article-prose li + li {
+  margin-top: 0.4rem;
+}
+
+.article-prose li::marker {
+  color: var(--color-peach-deep);
+  font-weight: 600;
+}
+
+.article-prose blockquote {
+  border-left: 2px solid var(--color-peach);
+  background-color: var(--color-sand);
+  border-radius: 0 1rem 1rem 0;
+  padding: 1rem 1.25rem;
+}
+
+.article-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.article-prose th,
+.article-prose td {
+  border: 1px solid var(--color-line);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-prose th {
+  background-color: var(--color-sand);
+  color: var(--color-forest-deep);
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .article-prose h2 {
+    font-size: 1.875rem;
+  }
+
+  .article-prose {
+    font-size: 1.0625rem;
+  }
+}

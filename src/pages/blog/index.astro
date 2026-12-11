@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SCHEMA_IDS, asset, u } from '../../data/site';
+import { BLOG, formatDate, getArticles, isoDate } from '../../data/blog';
+
+const articles = await getArticles();
+const blogUrl = new URL(u(BLOG.path), Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': `${blogUrl}#blog`,
+  name: 'Blog de Caroline Loire',
+  description: BLOG.description,
+  url: blogUrl,
+  inLanguage: 'fr-FR',
+  author: { '@id': SCHEMA_IDS.person },
+  publisher: { '@id': SCHEMA_IDS.business },
+  blogPost: articles.map((a) => ({
+    '@type': 'BlogPosting',
+    '@id': `${new URL(u(`${BLOG.path}/${a.id}`), Astro.site).href}#article`,
+    headline: a.data.h1,
+    url: new URL(u(`${BLOG.path}/${a.id}`), Astro.site).href,
+    datePublished: isoDate(a.data.date),
+  })),
+};
+---
+
+<BaseLayout title={BLOG.title} description={BLOG.description} jsonLd={jsonLd} crumbName={BLOG.label}>
+  <PageHero
+    eyebrow="Blog"
+    title="Pratiques simples pour prendre soin de votre énergie"
+    text="Des repères pour accompagner les saisons, les périodes chargées et les envies de changement, avec ce que j’observe au cabinet à Bagnères-de-Bigorre : soins énergétiques, Reiki et chamanisme."
+  />
+
+  <section class="px-4 py-14 md:px-6 md:py-16">
+    <ul class="mx-auto grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        articles.map((a, i) => (
+          <li data-reveal>
+            <a
+              href={u(`${BLOG.path}/${a.id}`)}
+              class="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-sm transition hover:border-peach hover:shadow-md"
+            >
+              <img
+                src={asset(a.data.image)}
+                srcset={`${asset(a.data.image.replace(/\.webp$/, '-600.webp'))} 600w, ${asset(a.data.image)} 1200w`}
+                sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
+                alt={a.data.imageAlt}
+                width="1200"
+                height="630"
+                loading={i < 3 ? 'eager' : 'lazy'}
+                class="aspect-[1200/630] w-full object-cover"
+              />
+              <div class="flex flex-1 flex-col p-6">
+                <p class="text-xs font-semibold tracking-[0.18em] text-peach-deep uppercase">
+                  <time datetime={isoDate(a.data.date)}>{formatDate(a.data.date)}</time>
+                </p>
+                <h2 class="font-display mt-2 text-xl leading-snug text-forest group-hover:text-forest-deep">{a.data.h1}</h2>
+                <p class="mt-3 text-sm leading-relaxed text-ink/80">{a.data.intro}</p>
+                <span class="mt-auto pt-4 text-sm font-medium text-forest underline underline-offset-4">Lire l’article</span>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

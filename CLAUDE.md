@@ -85,6 +85,10 @@ Typographie : **Poppins** pour les titres (`font-display`), **Inter** pour le te
   `src/data/systeme.ts` ; formules et lien de paiement des cartes cadeaux dans
   `src/data/cartes-cadeaux.ts` ; identifiants de mesure dans `src/data/analytics.ts`. Modifier la
   donnée, pas le gabarit.
+- **Blog** : articles en Markdown dans `src/content/blog/` (collection typée,
+  `src/content.config.ts`), gabarits `src/pages/blog/`, couverture via
+  `scripts/couverture-article.mjs`. Mode d'emploi complet (sujet, SEO/GEO, vérification,
+  déploiement, journal) : `docs/PLAYBOOK-ARTICLES.md`.
 - **Pages privées** : tout ce qui vit sous `/outils/` (ex. générateur de cartes cadeaux de
   Caroline) est hors sitemap (filtre dans `astro.config.mjs`), en `noindex`, et jamais relié aux
   menus publics.
