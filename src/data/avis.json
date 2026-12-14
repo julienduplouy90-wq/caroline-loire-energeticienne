@@ -1,6 +1,20 @@
 {
   "avis": [
     {
+      "auteur": "Patricia Bruel",
+      "note": 5,
+      "texte": "Je suis allée voir Caroline, énergéticienne, sur les conseils d’une amie qui faisait régulièrement des séances avec elle à Tarbes. J’y suis allée sans vraiment savoir à quoi m’attendre, mais quelle belle découverte !",
+      "date": "novembre 2026",
+      "extrait": true
+    },
+    {
+      "auteur": "GUILLEMET Michel",
+      "note": 5,
+      "texte": "Caroline est une personne que je recommande vraiment. Elle est très à l'écoute et prend le temps d'expliquer le déroulement de la séance.",
+      "date": "décembre 2025",
+      "extrait": true
+    },
+    {
       "auteur": "Aurélie M",
       "note": 5,
       "texte": "J'ai bénéficié d'une séance de soins à distance avec Caroline. Caroline s'est montrée très à l'écoute, très douce et d'une justesse incroyable quant à la prise en considération de ma situation, pour laquelle je sollicitais le soin.",

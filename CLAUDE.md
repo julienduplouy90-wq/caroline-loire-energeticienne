@@ -58,8 +58,9 @@ Typographie : **Poppins** pour les titres (`font-display`), **Inter** pour le te
 
 1. **Ne jamais inventer de fait métier.** Tarifs, durées, coordonnées, diplômes et déroulés de
    séance proviennent du site existant de Caroline. En cas de doute, demander plutôt qu'inventer.
-2. **Aucun faux témoignage.** Seule la note globale Google réelle (4,9/5 · 32 avis) est affichée,
-   avec un lien vers la fiche. Ne pas ajouter d'avis nominatif sans texte réel fourni par Caroline.
+2. **Aucun faux témoignage.** Seuls la note globale Google réelle et de vrais avis recopiés depuis la fiche sont affichés,
+   avec un lien vers la fiche. Relevé automatique chaque semaine : `node scripts/avis-google.mjs`
+   (note, nombre, nouveaux avis ≥ 4★ dans `src/data/avis.json`). Jamais d’avis inventé ni réécrit.
 3. **Écrire au positif, et pas de mention « ne remplace pas un avis médical ».** Retours de
    Caroline, août 2026 : la mention bien-être / suivi médical a été retirée de toutes les pages
    (elle ne subsiste que dans les mentions légales, à titre juridique), et les tournures qui
